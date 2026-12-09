@@ -1,0 +1,916 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prevención de riesgos · Cuaderno de estudio</title><style>/* Tailwind CSS v4.1.13
+MIT License
+
+Copyright (c) Tailwind Labs, Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+/*
+  1. Prevent padding and border from affecting element width. (https://github.com/mozdevs/cssremedy/issues/4)
+  2. Remove default margins and padding
+  3. Reset all borders.
+*/
+
+*,
+::after,
+::before,
+::backdrop,
+::file-selector-button {
+  box-sizing: border-box; /* 1 */
+  margin: 0; /* 2 */
+  padding: 0; /* 2 */
+  border: 0 solid; /* 3 */
+}
+
+/*
+  1. Use a consistent sensible line-height in all browsers.
+  2. Prevent adjustments of font size after orientation changes in iOS.
+  3. Use a more readable tab size.
+  4. Use the user's configured `sans` font-family by default.
+  5. Use the user's configured `sans` font-feature-settings by default.
+  6. Use the user's configured `sans` font-variation-settings by default.
+  7. Disable tap highlights on iOS.
+*/
+
+html,
+:host {
+  line-height: 1.5; /* 1 */
+  -webkit-text-size-adjust: 100%; /* 2 */
+  tab-size: 4; /* 3 */
+  font-family: --theme(
+    --default-font-family,
+    ui-sans-serif,
+    system-ui,
+    sans-serif,
+    'Apple Color Emoji',
+    'Segoe UI Emoji',
+    'Segoe UI Symbol',
+    'Noto Color Emoji'
+  ); /* 4 */
+  font-feature-settings: --theme(--default-font-feature-settings, normal); /* 5 */
+  font-variation-settings: --theme(--default-font-variation-settings, normal); /* 6 */
+  -webkit-tap-highlight-color: transparent; /* 7 */
+}
+
+/*
+  1. Add the correct height in Firefox.
+  2. Correct the inheritance of border color in Firefox. (https://bugzilla.mozilla.org/show_bug.cgi?id=190655)
+  3. Reset the default border style to a 1px solid border.
+*/
+
+hr {
+  height: 0; /* 1 */
+  color: inherit; /* 2 */
+  border-top-width: 1px; /* 3 */
+}
+
+/*
+  Add the correct text decoration in Chrome, Edge, and Safari.
+*/
+
+abbr:where([title]) {
+  -webkit-text-decoration: underline dotted;
+  text-decoration: underline dotted;
+}
+
+/*
+  Remove the default font size and weight for headings.
+*/
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/*
+  Reset links to optimize for opt-in styling instead of opt-out.
+*/
+
+a {
+  color: inherit;
+  -webkit-text-decoration: inherit;
+  text-decoration: inherit;
+}
+
+/*
+  Add the correct font weight in Edge and Safari.
+*/
+
+b,
+strong {
+  font-weight: bolder;
+}
+
+/*
+  1. Use the user's configured `mono` font-family by default.
+  2. Use the user's configured `mono` font-feature-settings by default.
+  3. Use the user's configured `mono` font-variation-settings by default.
+  4. Correct the odd `em` font sizing in all browsers.
+*/
+
+code,
+kbd,
+samp,
+pre {
+  font-family: --theme(
+    --default-mono-font-family,
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Monaco,
+    Consolas,
+    'Liberation Mono',
+    'Courier New',
+    monospace
+  ); /* 1 */
+  font-feature-settings: --theme(--default-mono-font-feature-settings, normal); /* 2 */
+  font-variation-settings: --theme(--default-mono-font-variation-settings, normal); /* 3 */
+  font-size: 1em; /* 4 */
+}
+
+/*
+  Add the correct font size in all browsers.
+*/
+
+small {
+  font-size: 80%;
+}
+
+/*
+  Prevent `sub` and `sup` elements from affecting the line height in all browsers.
+*/
+
+sub,
+sup {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+sub {
+  bottom: -0.25em;
+}
+
+sup {
+  top: -0.5em;
+}
+
+/*
+  1. Remove text indentation from table contents in Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=999088, https://bugs.webkit.org/show_bug.cgi?id=201297)
+  2. Correct table border color inheritance in all Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=935729, https://bugs.webkit.org/show_bug.cgi?id=195016)
+  3. Remove gaps between table borders by default.
+*/
+
+table {
+  text-indent: 0; /* 1 */
+  border-color: inherit; /* 2 */
+  border-collapse: collapse; /* 3 */
+}
+
+/*
+  Use the modern Firefox focus style for all focusable elements.
+*/
+
+:-moz-focusring {
+  outline: auto;
+}
+
+/*
+  Add the correct vertical alignment in Chrome and Firefox.
+*/
+
+progress {
+  vertical-align: baseline;
+}
+
+/*
+  Add the correct display in Chrome and Safari.
+*/
+
+summary {
+  display: list-item;
+}
+
+/*
+  Make lists unstyled by default.
+*/
+
+ol,
+ul,
+menu {
+  list-style: none;
+}
+
+/*
+  1. Make replaced elements `display: block` by default. (https://github.com/mozdevs/cssremedy/issues/14)
+  2. Add `vertical-align: middle` to align replaced elements more sensibly by default. (https://github.com/jensimmons/cssremedy/issues/14#issuecomment-634934210)
+      This can trigger a poorly considered lint error in some tools but is included by design.
+*/
+
+img,
+svg,
+video,
+canvas,
+audio,
+iframe,
+embed,
+object {
+  display: block; /* 1 */
+  vertical-align: middle; /* 2 */
+}
+
+/*
+  Constrain images and videos to the parent width and preserve their intrinsic aspect ratio. (https://github.com/mozdevs/cssremedy/issues/14)
+*/
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/*
+  1. Inherit font styles in all browsers.
+  2. Remove border radius in all browsers.
+  3. Remove background color in all browsers.
+  4. Ensure consistent opacity for disabled states in all browsers.
+*/
+
+button,
+input,
+select,
+optgroup,
+textarea,
+::file-selector-button {
+  font: inherit; /* 1 */
+  font-feature-settings: inherit; /* 1 */
+  font-variation-settings: inherit; /* 1 */
+  letter-spacing: inherit; /* 1 */
+  color: inherit; /* 1 */
+  border-radius: 0; /* 2 */
+  background-color: transparent; /* 3 */
+  opacity: 1; /* 4 */
+}
+
+/*
+  Restore default font weight.
+*/
+
+:where(select:is([multiple], [size])) optgroup {
+  font-weight: bolder;
+}
+
+/*
+  Restore indentation.
+*/
+
+:where(select:is([multiple], [size])) optgroup option {
+  padding-inline-start: 20px;
+}
+
+/*
+  Restore space after button.
+*/
+
+::file-selector-button {
+  margin-inline-end: 4px;
+}
+
+/*
+  Reset the default placeholder opacity in Firefox. (https://github.com/tailwindlabs/tailwindcss/issues/3300)
+*/
+
+::placeholder {
+  opacity: 1;
+}
+
+/*
+  Set the default placeholder color to a semi-transparent version of the current text color in browsers that do not
+  crash when using `color-mix(…)` with `currentcolor`. (https://github.com/tailwindlabs/tailwindcss/issues/17194)
+*/
+
+@supports (not (-webkit-appearance: -apple-pay-button)) /* Not Safari */ or
+  (contain-intrinsic-size: 1px) /* Safari 17+ */ {
+  ::placeholder {
+    color: color-mix(in oklab, currentcolor 50%, transparent);
+  }
+}
+
+/*
+  Prevent resizing textareas horizontally by default.
+*/
+
+textarea {
+  resize: vertical;
+}
+
+/*
+  Remove the inner padding in Chrome and Safari on macOS.
+*/
+
+::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+
+/*
+  1. Ensure date/time inputs have the same height when empty in iOS Safari.
+  2. Ensure text alignment can be changed on date/time inputs in iOS Safari.
+*/
+
+::-webkit-date-and-time-value {
+  min-height: 1lh; /* 1 */
+  text-align: inherit; /* 2 */
+}
+
+/*
+  Prevent height from changing on date/time inputs in macOS Safari when the input is set to `display: block`.
+*/
+
+::-webkit-datetime-edit {
+  display: inline-flex;
+}
+
+/*
+  Remove excess padding from pseudo-elements in date/time inputs to ensure consistent height across browsers.
+*/
+
+::-webkit-datetime-edit-fields-wrapper {
+  padding: 0;
+}
+
+::-webkit-datetime-edit,
+::-webkit-datetime-edit-year-field,
+::-webkit-datetime-edit-month-field,
+::-webkit-datetime-edit-day-field,
+::-webkit-datetime-edit-hour-field,
+::-webkit-datetime-edit-minute-field,
+::-webkit-datetime-edit-second-field,
+::-webkit-datetime-edit-millisecond-field,
+::-webkit-datetime-edit-meridiem-field {
+  padding-block: 0;
+}
+
+/*
+  Center dropdown marker shown on inputs with paired `<datalist>`s in Chrome. (https://github.com/tailwindlabs/tailwindcss/issues/18499)
+*/
+
+::-webkit-calendar-picker-indicator {
+  line-height: 1;
+}
+
+/*
+  Remove the additional `:invalid` styles in Firefox. (https://github.com/mozilla/gecko-dev/blob/2f9eacd9d3d995c937b4251a5557d95d494c9be1/layout/style/res/forms.css#L728-L737)
+*/
+
+:-moz-ui-invalid {
+  box-shadow: none;
+}
+
+/*
+  Correct the inability to style the border radius in iOS Safari.
+*/
+
+button,
+input:where([type='button'], [type='reset'], [type='submit']),
+::file-selector-button {
+  appearance: button;
+}
+
+/*
+  Correct the cursor style of increment and decrement buttons in Safari.
+*/
+
+::-webkit-inner-spin-button,
+::-webkit-outer-spin-button {
+  height: auto;
+}
+
+/*
+  Make elements with the HTML hidden attribute stay hidden by default.
+*/
+
+[hidden]:where(:not([hidden='until-found'])) {
+  display: none !important;
+}
+
+:root {
+  --font-sans:
+    ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+    'Noto Color Emoji';
+  --font-serif: ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
+    monospace;
+
+  --color-red-50: oklch(97.1% 0.013 17.38);
+  --color-red-100: oklch(93.6% 0.032 17.717);
+  --color-red-200: oklch(88.5% 0.062 18.334);
+  --color-red-300: oklch(80.8% 0.114 19.571);
+  --color-red-400: oklch(70.4% 0.191 22.216);
+  --color-red-500: oklch(63.7% 0.237 25.331);
+  --color-red-600: oklch(57.7% 0.245 27.325);
+  --color-red-700: oklch(50.5% 0.213 27.518);
+  --color-red-800: oklch(44.4% 0.177 26.899);
+  --color-red-900: oklch(39.6% 0.141 25.723);
+  --color-red-950: oklch(25.8% 0.092 26.042);
+
+  --color-orange-50: oklch(98% 0.016 73.684);
+  --color-orange-100: oklch(95.4% 0.038 75.164);
+  --color-orange-200: oklch(90.1% 0.076 70.697);
+  --color-orange-300: oklch(83.7% 0.128 66.29);
+  --color-orange-400: oklch(75% 0.183 55.934);
+  --color-orange-500: oklch(70.5% 0.213 47.604);
+  --color-orange-600: oklch(64.6% 0.222 41.116);
+  --color-orange-700: oklch(55.3% 0.195 38.402);
+  --color-orange-800: oklch(47% 0.157 37.304);
+  --color-orange-900: oklch(40.8% 0.123 38.172);
+  --color-orange-950: oklch(26.6% 0.079 36.259);
+
+  --color-amber-50: oklch(98.7% 0.022 95.277);
+  --color-amber-100: oklch(96.2% 0.059 95.617);
+  --color-amber-200: oklch(92.4% 0.12 95.746);
+  --color-amber-300: oklch(87.9% 0.169 91.605);
+  --color-amber-400: oklch(82.8% 0.189 84.429);
+  --color-amber-500: oklch(76.9% 0.188 70.08);
+  --color-amber-600: oklch(66.6% 0.179 58.318);
+  --color-amber-700: oklch(55.5% 0.163 48.998);
+  --color-amber-800: oklch(47.3% 0.137 46.201);
+  --color-amber-900: oklch(41.4% 0.112 45.904);
+  --color-amber-950: oklch(27.9% 0.077 45.635);
+
+  --color-yellow-50: oklch(98.7% 0.026 102.212);
+  --color-yellow-100: oklch(97.3% 0.071 103.193);
+  --color-yellow-200: oklch(94.5% 0.129 101.54);
+  --color-yellow-300: oklch(90.5% 0.182 98.111);
+  --color-yellow-400: oklch(85.2% 0.199 91.936);
+  --color-yellow-500: oklch(79.5% 0.184 86.047);
+  --color-yellow-600: oklch(68.1% 0.162 75.834);
+  --color-yellow-700: oklch(55.4% 0.135 66.442);
+  --color-yellow-800: oklch(47.6% 0.114 61.907);
+  --color-yellow-900: oklch(42.1% 0.095 57.708);
+  --color-yellow-950: oklch(28.6% 0.066 53.813);
+
+  --color-lime-50: oklch(98.6% 0.031 120.757);
+  --color-lime-100: oklch(96.7% 0.067 122.328);
+  --color-lime-200: oklch(93.8% 0.127 124.321);
+  --color-lime-300: oklch(89.7% 0.196 126.665);
+  --color-lime-400: oklch(84.1% 0.238 128.85);
+  --color-lime-500: oklch(76.8% 0.233 130.85);
+  --color-lime-600: oklch(64.8% 0.2 131.684);
+  --color-lime-700: oklch(53.2% 0.157 131.589);
+  --color-lime-800: oklch(45.3% 0.124 130.933);
+  --color-lime-900: oklch(40.5% 0.101 131.063);
+  --color-lime-950: oklch(27.4% 0.072 132.109);
+
+  --color-green-50: oklch(98.2% 0.018 155.826);
+  --color-green-100: oklch(96.2% 0.044 156.743);
+  --color-green-200: oklch(92.5% 0.084 155.995);
+  --color-green-300: oklch(87.1% 0.15 154.449);
+  --color-green-400: oklch(79.2% 0.209 151.711);
+  --color-green-500: oklch(72.3% 0.219 149.579);
+  --color-green-600: oklch(62.7% 0.194 149.214);
+  --color-green-700: oklch(52.7% 0.154 150.069);
+  --color-green-800: oklch(44.8% 0.119 151.328);
+  --color-green-900: oklch(39.3% 0.095 152.535);
+  --color-green-950: oklch(26.6% 0.065 152.934);
+
+  --color-emerald-50: oklch(97.9% 0.021 166.113);
+  --color-emerald-100: oklch(95% 0.052 163.051);
+  --color-emerald-200: oklch(90.5% 0.093 164.15);
+  --color-emerald-300: oklch(84.5% 0.143 164.978);
+  --color-emerald-400: oklch(76.5% 0.177 163.223);
+  --color-emerald-500: oklch(69.6% 0.17 162.48);
+  --color-emerald-600: oklch(59.6% 0.145 163.225);
+  --color-emerald-700: oklch(50.8% 0.118 165.612);
+  --color-emerald-800: oklch(43.2% 0.095 166.913);
+  --color-emerald-900: oklch(37.8% 0.077 168.94);
+  --color-emerald-950: oklch(26.2% 0.051 172.552);
+
+  --color-teal-50: oklch(98.4% 0.014 180.72);
+  --color-teal-100: oklch(95.3% 0.051 180.801);
+  --color-teal-200: oklch(91% 0.096 180.426);
+  --color-teal-300: oklch(85.5% 0.138 181.071);
+  --color-teal-400: oklch(77.7% 0.152 181.912);
+  --color-teal-500: oklch(70.4% 0.14 182.503);
+  --color-teal-600: oklch(60% 0.118 184.704);
+  --color-teal-700: oklch(51.1% 0.096 186.391);
+  --color-teal-800: oklch(43.7% 0.078 188.216);
+  --color-teal-900: oklch(38.6% 0.063 188.416);
+  --color-teal-950: oklch(27.7% 0.046 192.524);
+
+  --color-cyan-50: oklch(98.4% 0.019 200.873);
+  --color-cyan-100: oklch(95.6% 0.045 203.388);
+  --color-cyan-200: oklch(91.7% 0.08 205.041);
+  --color-cyan-300: oklch(86.5% 0.127 207.078);
+  --color-cyan-400: oklch(78.9% 0.154 211.53);
+  --color-cyan-500: oklch(71.5% 0.143 215.221);
+  --color-cyan-600: oklch(60.9% 0.126 221.723);
+  --color-cyan-700: oklch(52% 0.105 223.128);
+  --color-cyan-800: oklch(45% 0.085 224.283);
+  --color-cyan-900: oklch(39.8% 0.07 227.392);
+  --color-cyan-950: oklch(30.2% 0.056 229.695);
+
+  --color-sky-50: oklch(97.7% 0.013 236.62);
+  --color-sky-100: oklch(95.1% 0.026 236.824);
+  --color-sky-200: oklch(90.1% 0.058 230.902);
+  --color-sky-300: oklch(82.8% 0.111 230.318);
+  --color-sky-400: oklch(74.6% 0.16 232.661);
+  --color-sky-500: oklch(68.5% 0.169 237.323);
+  --color-sky-600: oklch(58.8% 0.158 241.966);
+  --color-sky-700: oklch(50% 0.134 242.749);
+  --color-sky-800: oklch(44.3% 0.11 240.79);
+  --color-sky-900: oklch(39.1% 0.09 240.876);
+  --color-sky-950: oklch(29.3% 0.066 243.157);
+
+  --color-blue-50: oklch(97% 0.014 254.604);
+  --color-blue-100: oklch(93.2% 0.032 255.585);
+  --color-blue-200: oklch(88.2% 0.059 254.128);
+  --color-blue-300: oklch(80.9% 0.105 251.813);
+  --color-blue-400: oklch(70.7% 0.165 254.624);
+  --color-blue-500: oklch(62.3% 0.214 259.815);
+  --color-blue-600: oklch(54.6% 0.245 262.881);
+  --color-blue-700: oklch(48.8% 0.243 264.376);
+  --color-blue-800: oklch(42.4% 0.199 265.638);
+  --color-blue-900: oklch(37.9% 0.146 265.522);
+  --color-blue-950: oklch(28.2% 0.091 267.935);
+
+  --color-indigo-50: oklch(96.2% 0.018 272.314);
+  --color-indigo-100: oklch(93% 0.034 272.788);
+  --color-indigo-200: oklch(87% 0.065 274.039);
+  --color-indigo-300: oklch(78.5% 0.115 274.713);
+  --color-indigo-400: oklch(67.3% 0.182 276.935);
+  --color-indigo-500: oklch(58.5% 0.233 277.117);
+  --color-indigo-600: oklch(51.1% 0.262 276.966);
+  --color-indigo-700: oklch(45.7% 0.24 277.023);
+  --color-indigo-800: oklch(39.8% 0.195 277.366);
+  --color-indigo-900: oklch(35.9% 0.144 278.697);
+  --color-indigo-950: oklch(25.7% 0.09 281.288);
+
+  --color-violet-50: oklch(96.9% 0.016 293.756);
+  --color-violet-100: oklch(94.3% 0.029 294.588);
+  --color-violet-200: oklch(89.4% 0.057 293.283);
+  --color-violet-300: oklch(81.1% 0.111 293.571);
+  --color-violet-400: oklch(70.2% 0.183 293.541);
+  --color-violet-500: oklch(60.6% 0.25 292.717);
+  --color-violet-600: oklch(54.1% 0.281 293.009);
+  --color-violet-700: oklch(49.1% 0.27 292.581);
+  --color-violet-800: oklch(43.2% 0.232 292.759);
+  --color-violet-900: oklch(38% 0.189 293.745);
+  --color-violet-950: oklch(28.3% 0.141 291.089);
+
+  --color-purple-50: oklch(97.7% 0.014 308.299);
+  --color-purple-100: oklch(94.6% 0.033 307.174);
+  --color-purple-200: oklch(90.2% 0.063 306.703);
+  --color-purple-300: oklch(82.7% 0.119 306.383);
+  --color-purple-400: oklch(71.4% 0.203 305.504);
+  --color-purple-500: oklch(62.7% 0.265 303.9);
+  --color-purple-600: oklch(55.8% 0.288 302.321);
+  --color-purple-700: oklch(49.6% 0.265 301.924);
+  --color-purple-800: oklch(43.8% 0.218 303.724);
+  --color-purple-900: oklch(38.1% 0.176 304.987);
+  --color-purple-950: oklch(29.1% 0.149 302.717);
+
+  --color-fuchsia-50: oklch(97.7% 0.017 320.058);
+  --color-fuchsia-100: oklch(95.2% 0.037 318.852);
+  --color-fuchsia-200: oklch(90.3% 0.076 319.62);
+  --color-fuchsia-300: oklch(83.3% 0.145 321.434);
+  --color-fuchsia-400: oklch(74% 0.238 322.16);
+  --color-fuchsia-500: oklch(66.7% 0.295 322.15);
+  --color-fuchsia-600: oklch(59.1% 0.293 322.896);
+  --color-fuchsia-700: oklch(51.8% 0.253 323.949);
+  --color-fuchsia-800: oklch(45.2% 0.211 324.591);
+  --color-fuchsia-900: oklch(40.1% 0.17 325.612);
+  --color-fuchsia-950: oklch(29.3% 0.136 325.661);
+
+  --color-pink-50: oklch(97.1% 0.014 343.198);
+  --color-pink-100: oklch(94.8% 0.028 342.258);
+  --color-pink-200: oklch(89.9% 0.061 343.231);
+  --color-pink-300: oklch(82.3% 0.12 346.018);
+  --color-pink-400: oklch(71.8% 0.202 349.761);
+  --color-pink-500: oklch(65.6% 0.241 354.308);
+  --color-pink-600: oklch(59.2% 0.249 0.584);
+  --color-pink-700: oklch(52.5% 0.223 3.958);
+  --color-pink-800: oklch(45.9% 0.187 3.815);
+  --color-pink-900: oklch(40.8% 0.153 2.432);
+  --color-pink-950: oklch(28.4% 0.109 3.907);
+
+  --color-rose-50: oklch(96.9% 0.015 12.422);
+  --color-rose-100: oklch(94.1% 0.03 12.58);
+  --color-rose-200: oklch(89.2% 0.058 10.001);
+  --color-rose-300: oklch(81% 0.117 11.638);
+  --color-rose-400: oklch(71.2% 0.194 13.428);
+  --color-rose-500: oklch(64.5% 0.246 16.439);
+  --color-rose-600: oklch(58.6% 0.253 17.585);
+  --color-rose-700: oklch(51.4% 0.222 16.935);
+  --color-rose-800: oklch(45.5% 0.188 13.697);
+  --color-rose-900: oklch(41% 0.159 10.272);
+  --color-rose-950: oklch(27.1% 0.105 12.094);
+
+  --color-slate-50: oklch(98.4% 0.003 247.858);
+  --color-slate-100: oklch(96.8% 0.007 247.896);
+  --color-slate-200: oklch(92.9% 0.013 255.508);
+  --color-slate-300: oklch(86.9% 0.022 252.894);
+  --color-slate-400: oklch(70.4% 0.04 256.788);
+  --color-slate-500: oklch(55.4% 0.046 257.417);
+  --color-slate-600: oklch(44.6% 0.043 257.281);
+  --color-slate-700: oklch(37.2% 0.044 257.287);
+  --color-slate-800: oklch(27.9% 0.041 260.031);
+  --color-slate-900: oklch(20.8% 0.042 265.755);
+  --color-slate-950: oklch(12.9% 0.042 264.695);
+
+  --color-gray-50: oklch(98.5% 0.002 247.839);
+  --color-gray-100: oklch(96.7% 0.003 264.542);
+  --color-gray-200: oklch(92.8% 0.006 264.531);
+  --color-gray-300: oklch(87.2% 0.01 258.338);
+  --color-gray-400: oklch(70.7% 0.022 261.325);
+  --color-gray-500: oklch(55.1% 0.027 264.364);
+  --color-gray-600: oklch(44.6% 0.03 256.802);
+  --color-gray-700: oklch(37.3% 0.034 259.733);
+  --color-gray-800: oklch(27.8% 0.033 256.848);
+  --color-gray-900: oklch(21% 0.034 264.665);
+  --color-gray-950: oklch(13% 0.028 261.692);
+
+  --color-zinc-50: oklch(98.5% 0 0);
+  --color-zinc-100: oklch(96.7% 0.001 286.375);
+  --color-zinc-200: oklch(92% 0.004 286.32);
+  --color-zinc-300: oklch(87.1% 0.006 286.286);
+  --color-zinc-400: oklch(70.5% 0.015 286.067);
+  --color-zinc-500: oklch(55.2% 0.016 285.938);
+  --color-zinc-600: oklch(44.2% 0.017 285.786);
+  --color-zinc-700: oklch(37% 0.013 285.805);
+  --color-zinc-800: oklch(27.4% 0.006 286.033);
+  --color-zinc-900: oklch(21% 0.006 285.885);
+  --color-zinc-950: oklch(14.1% 0.005 285.823);
+
+  --color-neutral-50: oklch(98.5% 0 0);
+  --color-neutral-100: oklch(97% 0 0);
+  --color-neutral-200: oklch(92.2% 0 0);
+  --color-neutral-300: oklch(87% 0 0);
+  --color-neutral-400: oklch(70.8% 0 0);
+  --color-neutral-500: oklch(55.6% 0 0);
+  --color-neutral-600: oklch(43.9% 0 0);
+  --color-neutral-700: oklch(37.1% 0 0);
+  --color-neutral-800: oklch(26.9% 0 0);
+  --color-neutral-900: oklch(20.5% 0 0);
+  --color-neutral-950: oklch(14.5% 0 0);
+
+  --color-stone-50: oklch(98.5% 0.001 106.423);
+  --color-stone-100: oklch(97% 0.001 106.424);
+  --color-stone-200: oklch(92.3% 0.003 48.717);
+  --color-stone-300: oklch(86.9% 0.005 56.366);
+  --color-stone-400: oklch(70.9% 0.01 56.259);
+  --color-stone-500: oklch(55.3% 0.013 58.071);
+  --color-stone-600: oklch(44.4% 0.011 73.639);
+  --color-stone-700: oklch(37.4% 0.01 67.558);
+  --color-stone-800: oklch(26.8% 0.007 34.298);
+  --color-stone-900: oklch(21.6% 0.006 56.043);
+  --color-stone-950: oklch(14.7% 0.004 49.25);
+
+  --color-black: #000;
+  --color-white: #fff;
+
+  --spacing: 0.25rem;
+
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 96rem;
+
+  --container-3xs: 16rem;
+  --container-2xs: 18rem;
+  --container-xs: 20rem;
+  --container-sm: 24rem;
+  --container-md: 28rem;
+  --container-lg: 32rem;
+  --container-xl: 36rem;
+  --container-2xl: 42rem;
+  --container-3xl: 48rem;
+  --container-4xl: 56rem;
+  --container-5xl: 64rem;
+  --container-6xl: 72rem;
+  --container-7xl: 80rem;
+
+  --text-xs: 0.75rem;
+  --text-xs--line-height: calc(1 / 0.75);
+  --text-sm: 0.875rem;
+  --text-sm--line-height: calc(1.25 / 0.875);
+  --text-base: 1rem;
+  --text-base--line-height: calc(1.5 / 1);
+  --text-lg: 1.125rem;
+  --text-lg--line-height: calc(1.75 / 1.125);
+  --text-xl: 1.25rem;
+  --text-xl--line-height: calc(1.75 / 1.25);
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: calc(2 / 1.5);
+  --text-3xl: 1.875rem;
+  --text-3xl--line-height: calc(2.25 / 1.875);
+  --text-4xl: 2.25rem;
+  --text-4xl--line-height: calc(2.5 / 2.25);
+  --text-5xl: 3rem;
+  --text-5xl--line-height: 1;
+  --text-6xl: 3.75rem;
+  --text-6xl--line-height: 1;
+  --text-7xl: 4.5rem;
+  --text-7xl--line-height: 1;
+  --text-8xl: 6rem;
+  --text-8xl--line-height: 1;
+  --text-9xl: 8rem;
+  --text-9xl--line-height: 1;
+
+  --font-weight-thin: 100;
+  --font-weight-extralight: 200;
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+  --font-weight-black: 900;
+
+  --tracking-tighter: -0.05em;
+  --tracking-tight: -0.025em;
+  --tracking-normal: 0em;
+  --tracking-wide: 0.025em;
+  --tracking-wider: 0.05em;
+  --tracking-widest: 0.1em;
+
+  --leading-tight: 1.25;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.625;
+  --leading-loose: 2;
+
+  --radius-xs: 0.125rem;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.5rem;
+  --radius-4xl: 2rem;
+
+  --shadow-2xs: 0 1px rgb(0 0 0 / 0.05);
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+
+  --inset-shadow-2xs: inset 0 1px rgb(0 0 0 / 0.05);
+  --inset-shadow-xs: inset 0 1px 1px rgb(0 0 0 / 0.05);
+  --inset-shadow-sm: inset 0 2px 4px rgb(0 0 0 / 0.05);
+
+  --drop-shadow-xs: 0 1px 1px rgb(0 0 0 / 0.05);
+  --drop-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.15);
+  --drop-shadow-md: 0 3px 3px rgb(0 0 0 / 0.12);
+  --drop-shadow-lg: 0 4px 4px rgb(0 0 0 / 0.15);
+  --drop-shadow-xl: 0 9px 7px rgb(0 0 0 / 0.1);
+  --drop-shadow-2xl: 0 25px 25px rgb(0 0 0 / 0.15);
+
+  --text-shadow-2xs: 0px 1px 0px rgb(0 0 0 / 0.15);
+  --text-shadow-xs: 0px 1px 1px rgb(0 0 0 / 0.2);
+  --text-shadow-sm:
+    0px 1px 0px rgb(0 0 0 / 0.075), 0px 1px 1px rgb(0 0 0 / 0.075), 0px 2px 2px rgb(0 0 0 / 0.075);
+  --text-shadow-md:
+    0px 1px 1px rgb(0 0 0 / 0.1), 0px 1px 2px rgb(0 0 0 / 0.1), 0px 2px 4px rgb(0 0 0 / 0.1);
+  --text-shadow-lg:
+    0px 1px 2px rgb(0 0 0 / 0.1), 0px 3px 2px rgb(0 0 0 / 0.1), 0px 4px 8px rgb(0 0 0 / 0.1);
+
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --animate-spin: spin 1s linear infinite;
+  --animate-ping: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
+  --animate-pulse: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-bounce: bounce 1s infinite;
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes ping {
+    75%,
+    100% {
+      transform: scale(2);
+      opacity: 0;
+    }
+  }
+
+  @keyframes pulse {
+    50% {
+      opacity: 0.5;
+    }
+  }
+
+  @keyframes bounce {
+    0%,
+    100% {
+      transform: translateY(-25%);
+      animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+    }
+
+    50% {
+      transform: none;
+      animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+    }
+  }
+
+  --blur-xs: 4px;
+  --blur-sm: 8px;
+  --blur-md: 12px;
+  --blur-lg: 16px;
+  --blur-xl: 24px;
+  --blur-2xl: 40px;
+  --blur-3xl: 64px;
+
+  --perspective-dramatic: 100px;
+  --perspective-near: 300px;
+  --perspective-normal: 500px;
+  --perspective-midrange: 800px;
+  --perspective-distant: 1200px;
+
+  --aspect-video: 16 / 9;
+
+  --default-transition-duration: 150ms;
+  --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  --default-font-family: --theme(--font-sans, initial);
+  --default-font-feature-settings: --theme(--font-sans--font-feature-settings, initial);
+  --default-font-variation-settings: --theme(--font-sans--font-variation-settings, initial);
+  --default-mono-font-family: --theme(--font-mono, initial);
+  --default-mono-font-feature-settings: --theme(--font-mono--font-feature-settings, initial);
+  --default-mono-font-variation-settings: --theme(--font-mono--font-variation-settings, initial);
+}
+.grid{display:grid}
+.flex{display:flex}
+.flex-wrap{flex-wrap:wrap}
+.items-center{align-items:center}
+.justify-between{justify-content:space-between}
+.relative{position:relative}
+.flex-col{flex-direction:column}
+.hidden{display:none}
+</style><style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:1rem}body{margin:0;background:#f6f5ef;color:#192f34;font:17px/1.6 system-ui,sans-serif}header{background:#123d42;color:white;padding:2.5rem max(6vw,calc((100vw - 940px)/2))}h1,h2{font-family:Georgia,serif;line-height:1.13}h1{font-size:clamp(2.4rem,6vw,4.7rem);margin:.55rem 0}header p{max-width:65ch;color:#dbefea}nav{display:flex;gap:.55rem;flex-wrap:wrap}nav a,button{padding:.5rem .85rem;border-radius:.45rem;background:#fff;color:#143f43;text-decoration:none;font:inherit;border:1px solid #8baca7;cursor:pointer}nav a:last-child,button.primary{background:#f3d683;color:#263631}main{max-width:1000px;margin:auto;padding:1rem clamp(1rem,4vw,2rem) 4rem}section{margin:3rem 0}h2{font-size:clamp(2rem,4vw,3rem);margin:.35rem 0 1.3rem}small{color:#24605c;letter-spacing:.11em;font-weight:750}header small{color:#b4ddd4}h3{margin:1.6rem 0 .4rem;color:#17544f}p{margin:.5rem 0}.scroll{overflow-x:auto;margin:1rem 0}table{width:100%;border-collapse:collapse;font-size:.95rem;background:white}td,th{padding:.6rem .8rem;text-align:left;border-bottom:1px solid #d5dfd9;vertical-align:top}th{background:#dcebe3}fieldset{min-width:0;background:white;border:1px solid #cbd9d1;border-radius:10px;padding:.9rem 1rem;margin:1.3rem 0}legend{font-weight:680;max-width:100%;padding:0 .4rem}label{display:block;padding:.25rem;cursor:pointer}input{accent-color:#196453}fieldset p{font-weight:570}details{margin:.65rem 0}summary{cursor:pointer;color:#17544f}a{color:#15554d}output{display:block;font-weight:bold;margin:.65rem 0}:focus-visible{outline:3px solid #bd7400}footer{border-top:1px solid #9db1a7;padding-top:1rem;font-size:.9rem}@media print{body{background:white}nav,button{display:none}fieldset,tr{break-inside:avoid}}
+</style><style>
+:root{--ink:#17243a;--blue:#234bb2;--paper:#f6f7fb}html{scroll-padding-top:5rem}body{color:var(--ink);background:var(--paper);font-family:var(--font-sans)}.bar,.mast,.dock-inner{width:min(1120px,91vw);margin:auto}.bar{height:60px;font-size:.86rem;font-weight:700;letter-spacing:.035em}.brand{gap:.65rem}.mark{background:#ffca76;color:#232638;border-radius:8px;padding:.18em .55em;font-weight:850}header{padding:0;background:#142747;color:white}.mast{grid-template-columns:1.55fr 1fr;gap:3rem;padding:2.5rem 0 3.2rem}.mast small{color:#ffce85}.mast h1{font-family:Georgia,serif;font-weight:500;max-width:16ch}.mast p{color:#d8e3f7;max-width:48ch}.quick{align-self:center;background:#223c64;border:1px solid #486081;padding:1.3rem 1.5rem;border-radius:1rem}.quick h2{font:650 1rem var(--font-sans);margin:0 0 .85rem}.quick a{display:block;color:white;text-decoration:none;padding:.55rem 0;border-top:1px solid #476086}.quick b{font-size:1.4rem;color:#ffd69c;display:inline-block;min-width:5rem}.dock{position:sticky;top:0;z-index:5;background:white;border-bottom:1px solid #d6deed}.dock-inner{gap:.35rem;overflow:auto;flex-wrap:nowrap;padding:.45rem 0}.dock a{font-size:.87rem;font-weight:650;white-space:nowrap;border:0;background:white;color:#33415c}.dock a.active,.dock a:hover{background:#e5edfc;color:#173b95}main{max-width:1120px}.measures{background:white;border:1px solid #d5dfed;border-radius:18px;padding:clamp(1rem,3vw,2rem)}.measures h2{margin-bottom:.55rem}.numbers{grid-template-columns:repeat(4,1fr);gap:.65rem;margin:1.25rem 0}.number{background:#f0f4fc;border-top:3px solid #5478bd;border-radius:6px;padding:.95rem}.number strong{font:600 clamp(1.7rem,3vw,2.55rem)/1.2 Georgia,serif;color:#193e82;display:block}.number span{display:block;font-weight:650;margin-top:.35rem}.number p{font-size:.85rem;color:#45546d}.measures a{font-size:.9rem}.measure-case{border-left:3px solid #da992b;padding:.5rem .85rem;background:#fff7e7}main h2{color:#1b3050;font-weight:550}main h3{color:#233f6b;font-weight:730;font-size:1.18rem}main small{color:#405f91}.scroll{border:1px solid #d6dfec;border-radius:10px}th{background:#e6edf9}tr:nth-child(even) td{background:#f7f9fd}article{max-width:88ch}main section[id^=u]{border-top:1px solid #c8d3e2;padding-top:1.6rem}fieldset{border-color:#d6dfec;box-shadow:0 2px 6px #22395708}fieldset label{border-radius:7px;padding:.42rem .65rem}fieldset label:hover,fieldset label:has(:checked){background:#eaf0fb}input{accent-color:var(--blue)}legend{color:#1c355a}button.primary{color:white;background:var(--blue);border-color:var(--blue)}button:hover{filter:brightness(.93)}.feedback:not(:empty){border-left:3px solid #6187c2;padding:.4rem .8rem;background:#f0f4fb}.progress{font-size:.88rem;color:#4b617e}.practice-nav{gap:.45rem}.practice-nav a{background:#e7edf9;color:#21427a;padding:.45rem .8rem;text-decoration:none;border-radius:7px;font-size:.9rem}form{scroll-margin:5rem}summary{font-weight:650}p a{text-decoration:underline}a:focus-visible,button:focus-visible{outline-offset:2px}.action{display:inline-block;background:#ffd18a;color:#182844;padding:.6rem 1rem;border-radius:8px;margin-top:1rem;text-decoration:none;font-weight:700}
+@media(max-width:750px){.mast{grid-template-columns:1fr;gap:1.3rem;padding:1.5rem 0}.quick{display:none}.numbers{grid-template-columns:1fr 1fr}.dock-inner{width:96vw}.bar{height:48px}section{margin:2rem 0}.dock a{padding:.45rem .62rem}}
+@media(max-width:405px){.number{padding:.6rem}.bar{font-size:.74rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}@media print{.dock,.action,.practice-nav,.quick,.progress{display:none}.mast{display:block}.measures{break-inside:avoid}header{color:black}header p{color:black}}
+</style><header><div class="bar flex items-center justify-between"><div class="brand flex items-center"><span class="mark">IPE I</span> Cuaderno de estudio</div><span>Unidades 02 — 04</span></div><div class="mast grid"><div><small>FORMACIÓN Y ORIENTACIÓN LABORAL</small><h1>Prevención de riesgos laborales</h1><p>Estudia las condiciones del puesto, aprende a valorar los riesgos y practica cómo actuar en cada caso.</p><a class="action" href="#test">Practicar con preguntas ↓</a></div><aside class="quick"><h2>Medidas para el examen</h2><a href="#medidas"><b>3 m</b> Altura general del local</a><a href="#medidas"><b>2,5 m</b> Oficinas y otros locales previstos</a><a href="#medidas"><b>1 m</b> Anchura mínima del pasillo</a></aside></div></header><nav class="dock" aria-label="Secciones"><div class="dock-inner flex items-center"><a href="#medidas">Medidas</a><a href="#u2">UD2 · Conceptos</a><a href="#u3">UD3 · Riesgos</a><a href="#u4">UD4 · Gestión</a><a href="#test">Pruebas</a></div></nav><main><section id="medidas" class="measures"><small>UD3 · LUGARES DE TRABAJO</small><h2>Alturas y anchuras mínimas</h2><p>La altura se mide del piso al techo. En pasillos y puertas se mide el ancho de paso.</p><div class="numbers grid"><div class="number"><strong>3 m</strong><span>Altura del local</span><p>Del piso al techo, como regla general.</p></div><div class="number"><strong>2,5 m</strong><span>Altura reducida</span><p>Admitida en oficinas, despachos y locales comerciales o de servicios.</p></div><div class="number"><strong>1 m</strong><span>Anchura del pasillo</span><p>La circulación y el número de usuarios pueden exigir más anchura.</p></div><div class="number"><strong>80 cm</strong><span>Puerta exterior</span><p>Anchura mínima de la puerta exterior.</p></div></div><p class="measure-case"><b>Caso de examen.</b> Una oficina tiene 2,60 m de altura y un pasillo de 90 cm. La altura cumple el mínimo previsto para oficinas. Al pasillo le faltan 10 cm para llegar a 1 m.</p><details><summary>Ver otras medidas del temario</summary><p>Por trabajador: 2 m² de superficie libre y 10 m³ de volumen sin ocupar. Altura mínima de la barandilla: 90 cm. Anchura mínima de la escalera ordinaria: 1 m (55 cm si es de servicio).</p></details><p><a href="#prueba3">Practicar estas medidas en la prueba de UD3 ↓</a> · <a href="https://www.boe.es/buscar/act.php?id=BOE-A-1997-8669#ani">RD 486/1997, anexo I</a></p></section><section id="u2"><small>UNIDAD 2 · PDF 1–21</small><h2>Conceptos básicos</h2><article><h3>Condición, riesgo y daño</h3><p>En un pasillo con agua, el <b>suelo mojado</b> es la condición de trabajo, la <b>posibilidad de resbalar</b> es el riesgo y un <b>esguince</b> es el daño. Reparar la fuga actúa sobre la causa. La prevención busca conservar el bienestar físico, psíquico y social.</p></article><div class="scroll"><table><thead><tr><th>Familia de factores</th><th>Qué observar</th><th>Daño característico</th></tr></thead><tbody><tr><td>Seguridad</td><td>Locales, instalaciones, máquinas y herramientas</td><td>Lesiones por accidente</td></tr><tr><td>Medioambiente</td><td>Agentes físicos, químicos y biológicos</td><td>Enfermedad por exposición</td></tr><tr><td>Ergonomía</td><td>Esfuerzo, postura y cantidad de información</td><td>Fatiga física o mental</td></tr><tr><td>Psicosociales</td><td>Turnos, ritmo, autonomía y relaciones</td><td>Estrés, insatisfacción, acoso o desgaste profesional</td></tr></tbody></table></div><article><h3>Accidente de trabajo y enfermedad profesional</h3><p>El <b>accidente de trabajo</b> exige lesión y vínculo con el trabajo. Un corte con una herramienta suele tener una causa inmediata. El temario recoge el trayecto de ida o vuelta (<i>in itinere</i>), funciones sindicales, tareas distintas realizadas por el trabajo, actos de salvamento relacionados y determinadas enfermedades o agravaciones vinculadas al trabajo. El trabajo por cuenta propia tiene requisitos específicos.</p><p>La <b>enfermedad profesional</b> suele aparecer tras una exposición y requiere que la actividad y el agente figuren en el cuadro oficial. Sus seis grupos comprenden agentes químicos (plomo), físicos (vibración), biológicos, inhalación de sustancias (asbestosis), enfermedades cutáneas y agentes cancerígenos. La mutua o entidad gestora tramita el parte.</p></article><article><h3>Un suceso sin lesiones también se investiga</h3><p>Clasificación preventiva del temario según las consecuencias. La investigación busca causas técnicas (resguardos, instalaciones, método de trabajo) y humanas u organizativas (desconocimiento, decisiones, falta de formación).</p></article><div class="scroll"><table><thead><tr><th>Consecuencias</th><th>Con daños materiales</th><th>Sin daños materiales</th></tr></thead><tbody><tr><td>Con lesión personal</td><td>Accidente típico</td><td>Accidente caso</td></tr><tr><td>Sin lesión personal</td><td>Accidente blanco</td><td>Incidente</td></tr></tbody></table></div><article><h3>Otros daños y prioridades de protección</h3><p>La <b>fatiga</b> reduce la capacidad física o mental. La <b>insatisfacción</b> surge cuando la realidad del puesto se aleja de las expectativas. La fatiga crónica acumulada puede contribuir al envejecimiento prematuro.</p><p>La <b>prevención</b> elimina o reduce las causas. La <b>protección</b> limita el daño. Primero se actúa en el origen, por ejemplo sustituyendo un producto. Si persiste el riesgo, se prioriza la protección colectiva, como barandillas, redes, resguardos o extracción de aire. El <b>EPI</b> protege a quien lo lleva (gafas, tapones, guantes, arnés). La ropa corriente solo cuenta como EPI si está diseñada para proteger frente a un riesgo.</p></article></section><section id="u3"><small>UNIDAD 3 · PDF 1–35</small><h2>Factores de riesgo y su prevención</h2><article><h3>Seguridad en el lugar y en los equipos</h3><p>Suelos estables, orden, señalización y vías de evacuación despejadas reducen caídas y golpes. Como cifras generales del temario, recuerda 3 m de altura, 2 m² libres y 10 m³ libres por persona, barandilla de 90 cm, puertas exteriores de 80 cm y pasillos de 1 m. Hay excepciones según el local.</p><p>Una máquina puede cortar, atrapar o proyectar fragmentos. Requiere diseño seguro, resguardos y mantenimiento. Las herramientas deben usarse para su función, revisarse y transportarse correctamente.</p></article><div class="scroll"><table><thead><tr><th>Peligro</th><th>Cómo reconocerlo</th><th>Medida asociada</th></tr></thead><tbody><tr><td>Contacto eléctrico directo</td><td>Se toca una parte activa normalmente en tensión</td><td>Aislamiento o barreras</td></tr><tr><td>Contacto indirecto</td><td>Un fallo pone en tensión una carcasa normalmente sin tensión</td><td>Puesta a tierra y protección diferencial</td></tr><tr><td>Arco eléctrico</td><td>Una descarga puede cruzar el aire</td><td>Distancias de seguridad y personal cualificado</td></tr><tr><td>Incendio</td><td>Coinciden combustible, comburente, energía de activación y reacción en cadena</td><td>Almacenamiento seguro, detección, compartimentación y alarma</td></tr></tbody></table></div><article><h3>El tetraedro del fuego</h3><p>El combustible aporta lo que arde, el comburente permite la combustión, la energía la inicia y la reacción en cadena la mantiene. Suprimir un elemento interrumpe el proceso. Clases estudiadas según el combustible: A, sólidos como madera; B, líquidos; C, gases; D, metales. El humo puede causar intoxicación o asfixia.</p></article><div class="scroll"><table><thead><tr><th>Agente ambiental</th><th>Daño que conviene recordar</th><th>Cómo reducir la exposición</th></tr></thead><tbody><tr><td>Ruido continuo, discontinuo o de impacto</td><td>Fatiga auditiva e hipoacusia irreversible</td><td>Máquinas menos ruidosas, aislamiento, menor tiempo y protección auditiva</td></tr><tr><td>Vibraciones</td><td>Mano-brazo: dedo blanco. Cuerpo entero: lumbalgia</td><td>Amortiguación, asientos adecuados y rotación</td></tr><tr><td>Radiaciones</td><td>Ionizantes: daño celular y cáncer. UV e infrarrojos: lesiones cutáneas u oculares</td><td>Blindaje adecuado, señalización y menor tiempo</td></tr><tr><td>Temperaturas extremas</td><td>Calor: golpe de calor. Frío: hipotermia</td><td>Adaptar ambiente, ropa, pausas y exposición</td></tr><tr><td>Iluminación</td><td>Fatiga visual, errores y accidentes</td><td>Ajustar luz a la tarea y evitar reflejos. Según exigencia visual: 100, 200, 500 o 1.000 lux</td></tr><tr><td>Sustancias químicas</td><td>Irritación, corrosión, asfixia, sensibilización o efectos sistémicos y cancerígenos</td><td>Sustitución, aislamiento, ventilación, etiquetado y mediciones</td></tr><tr><td>Agentes biológicos</td><td>Infecciones como tuberculosis, hepatitis B o tétanos</td><td>Higiene, desinfección, EPI y vacunación cuando proceda</td></tr></tbody></table></div><article><h3>Grupos biológicos</h3><p><b>1</b> · Es poco probable que cause enfermedad. <b>2</b> · Puede causarla, con poca probabilidad de propagación colectiva. <b>3</b> · Puede causar enfermedad grave y propagarse, aunque suele existir profilaxis o tratamiento eficaz. <b>4</b> · Enfermedad grave y alta probabilidad de propagación, generalmente sin profilaxis ni tratamiento eficaz.</p></article><article><h3>Carga de trabajo y organización</h3><p><b>Carga física.</b> Levantar cargas, repetir gestos o mantener posturas puede causar tendinitis, lumbalgias y fatiga. Se reduce con ayudas mecánicas, rediseño y alternancia de tareas. <b>Carga mental.</b> Mucha información en poco tiempo favorece errores, irritabilidad y agotamiento. Conviene ajustar el ritmo, ordenar la información y programar pausas.</p><p><b>Pantallas.</b> Coloca la parte superior a la altura de los ojos o por debajo, evita reflejos y ajusta asiento, mesa y teclado. El temario propone alternar tareas y ejemplifica una pausa de 10 minutos cada 2 horas.</p><p><b>Riesgos psicosociales.</b> Turnos, poca autonomía, funciones ambiguas y malas relaciones influyen en el estrés. El <i>burnout</i> es desgaste profesional crónico. El <i>mobbing</i> implica conductas de acoso reiteradas, como aislar, humillar o difundir rumores. Distribuir bien las cargas, aclarar funciones y facilitar apoyo actúa sobre la organización.</p></article><article><h3>Evaluar y decidir</h3><p>Cruza la probabilidad de que ocurra el daño (fila) con la gravedad de sus consecuencias (columna). Un daño extremo puede exigir medidas incluso si es poco probable.</p></article><div class="scroll"><table><thead><tr><th>Probabilidad</th><th>Ligeramente dañinas</th><th>Dañinas</th><th>Extremadamente dañinas</th></tr></thead><tbody><tr><td>Baja</td><td>Trivial</td><td>Tolerable</td><td>Moderado</td></tr><tr><td>Media</td><td>Tolerable</td><td>Moderado</td><td>Importante</td></tr><tr><td>Alta</td><td>Moderado</td><td>Importante</td><td>Intolerable</td></tr></tbody></table></div><p><b>Trivial</b> · Sin acción específica. <b>Tolerable</b> · Mantener controles. <b>Moderado</b> · Planificar la reducción con plazo. <b>Importante</b> · Reducir antes de empezar y actuar con urgencia si ya se trabaja. <b>Intolerable</b> · Impedir el inicio o la continuación hasta reducir el riesgo.</p></section><section id="u4"><small>UNIDAD 4 · PDF 1–24</small><h2>Gestión de la prevención</h2><article><h3>Quién regula y quién organiza</h3><p>El Convenio 155 de la OIT y la Directiva 89/391/CEE establecen referencias internacionales. En España, el art. 40.2 de la Constitución encomienda a los poderes públicos velar por la seguridad e higiene en el trabajo. La Ley 31/1995 establece el marco preventivo. El RD 39/1997 regula los servicios de prevención. Otros decretos desarrollan riesgos concretos, como cargas (487/1997) y ruido (286/2006).</p><p>La empresa debe garantizar la seguridad y la salud e integrar la prevención en su gestión. El <b>plan de prevención</b> concreta tareas, responsables, recursos y plazos. Evaluar los riesgos permite decidir qué medidas planificar primero.</p></article><div class="scroll"><table><thead><tr><th>Modalidad</th><th>Cuándo o cómo se organiza</th></tr></thead><tbody><tr><td>Asunción personal</td><td>Hasta 10 personas, o hasta 25 con un solo centro, cuando el empresario trabaja allí habitualmente, tiene capacitación y la actividad queda fuera del anexo I. La vigilancia de la salud se cubre por otra vía.</td></tr><tr><td>Personal designado</td><td>Trabajadores con formación, tiempo, medios y garantías para ejercer la función.</td></tr><tr><td>Servicio propio</td><td>Unidad interna. Es obligatorio, entre otros supuestos, con más de 500 personas o entre 250 y 500 si se realizan actividades del anexo I.</td></tr><tr><td>Servicio ajeno</td><td>Entidad especializada contratada para asumir las funciones concertadas.</td></tr><tr><td>Servicio mancomunado</td><td>Varias empresas comparten un servicio en los supuestos previstos.</td></tr></tbody></table></div><article><h3>Emergencias: alcance, secuencia y equipos</h3><p>El plan prevé escenarios, medios, responsables y coordinación exterior. Un <b>conato</b> puede controlarse con medios inmediatos. Una <b>emergencia parcial</b> exige movilizar equipos internos. Una <b>general</b> requiere movilización global, evacuación y, en su caso, ayuda exterior.</p><p><b>Detección y alerta</b> comunican que ocurre algo. La <b>alarma</b> avisa a las personas afectadas. La respuesta activa los equipos, la evacuación por las rutas previstas, el punto de reunión y la recepción de ayuda exterior. Los simulacros permiten ensayar el plan.</p></article><div class="scroll"><table><thead><tr><th>Función</th><th>Responsable</th></tr></thead><tbody><tr><td>Coordinar la respuesta global y el contacto exterior</td><td>Jefe de emergencia</td></tr><tr><td>Dirigir a los equipos en el lugar del suceso</td><td>Jefe de intervención</td></tr><tr><td>Avisar y guiar hacia la salida y el punto de reunión</td><td>Equipo de alarma y evacuación</td></tr><tr><td>Atender inicialmente a las personas heridas</td><td>Equipo de primeros auxilios</td></tr><tr><td>Actuar con los medios de la zona / reforzar una respuesta compleja</td><td>Primera intervención / segunda intervención</td></tr></tbody></table></div><article><h3>Obligaciones y derechos</h3><p>La empresa proporciona equipos seguros y EPI gratuitos, adecuados al riesgo, ajustados a la persona y con marcado CE e instrucciones. Debe informar sobre los riesgos del puesto, impartir formación teórica y práctica y vigilar el uso correcto. La vigilancia de la salud se adapta al riesgo y es generalmente voluntaria, con excepciones legales. La empresa recibe conclusiones sobre aptitud o medidas necesarias y se preserva la confidencialidad clínica.</p><p>Ante un <b>riesgo grave e inminente</b>, la persona trabajadora puede interrumpir su actividad y abandonar el lugar si es necesario. La página 24 del PDF resume tres deberes: usar bien máquinas, EPI y dispositivos de seguridad, comunicar riesgos de inmediato y cooperar con la empresa.</p></article><article><h3>Participación, accidentes e inspección</h3><p>Los <b>delegados de prevención</b> representan a la plantilla en esta materia. El <b>comité de seguridad y salud</b> reúne a empresa y representantes de forma paritaria en empresas o centros con 50 personas o más.</p></article><div class="scroll"><table><thead><tr><th>Plantilla con representación</th><th>Delegados de prevención</th></tr></thead><tbody><tr><td>Hasta 30 / de 31 a 49</td><td>El delegado de personal / uno elegido entre los delegados de personal</td></tr><tr><td>50–100 / 101–500 / 501–1.000</td><td>2 / 3 / 4</td></tr><tr><td>1.001–2.000 / 2.001–3.000 / 3.001–4.000 / más de 4.000</td><td>5 / 6 / 7 / 8</td></tr></tbody></table></div><p>Los accidentes con daños a la salud requieren investigación. Un accidente blanco repetido o con potencial grave también merece análisis preventivo. Se documentan los hechos y se notifican los daños según el procedimiento aplicable. La empresa soporta tiempos perdidos, daños, sanciones o indemnizaciones. La persona y su familia afrontan sufrimiento y pérdida de ingresos, y la sociedad asume costes asistenciales y productivos.</p><p>Los incumplimientos empresariales pueden generar responsabilidad administrativa, civil o penal y, cuando procede, un recargo del 30–50 % en prestaciones. El incumplimiento del trabajador puede dar lugar a sanción disciplinaria. La Inspección visita centros, requiere correcciones, levanta actas, propone sanciones y puede ordenar la paralización ante riesgo grave e inminente.</p></section><section id="test"><small>PRÁCTICA · 28 PREGUNTAS</small><h2>Ponte a prueba</h2><p>Marca una respuesta por pregunta. Puedes corregir cada bloque por separado. Las preguntas en blanco quedan pendientes.</p><div class="practice-nav flex flex-wrap"><a href="#prueba2">UD2 · 8 preguntas</a><a href="#prueba3">UD3 · 12 preguntas</a><a href="#prueba4">UD4 · 8 preguntas</a></div><form id="prueba2"><h3>Prueba de la unidad 2</h3><p class="progress"></p><fieldset data-key="2" data-why="El cable es la condición y la contusión es el daño. El riesgo expresa la posibilidad de sufrirlo."><legend>1. Un cable cruza el pasillo. ¿Cuál es el riesgo?</legend><label><input type="radio" name="u2q1" value="0"> El cable en el suelo</label><label><input type="radio" name="u2q1" value="1"> La contusión tras caer</label><label><input type="radio" name="u2q1" value="2"> La posibilidad de tropezar</label><p class="feedback" aria-live="polite"></p></fieldset><fieldset data-key="0" data-why="Hay daños materiales y ninguna lesión personal."><legend>2. Una caja cae, rompe un monitor y nadie se lesiona. ¿Cómo se clasifica?</legend><label><input type="radio" name="u2q2" value="0"> Accidente blanco</label><label><input type="radio" name="u2q2" value="1"> Accidente caso</label><label><input type="radio" name="u2q2" value="2"> Incidente sin daños</label><p class="feedback" aria-live="polite"></p></fieldset><fieldset data-key="1" data-why="La sustitución reduce el peligro antes de la exposición."><legend>3. La plantilla sustituye un disolvente peligroso por otro menos nocivo. ¿Dónde actúa la medida?</legend><label><input type="radio" name="u2q3" value="0"> En la gravedad de una lesión ya producida</label><label><input type="radio" name="u2q3" value="1"> En el origen del riesgo</label><label><input type="radio" name="u2q3" value="2"> Solo sobre quien usa el producto</label><p class="feedback" aria-live="polite"></p></fieldset><fieldset data-key="2" data-why="La barandilla protege a cualquier persona que se acerque al borde."><legend>4. ¿Qué protege de forma colectiva?</legend><label><input type="radio" name="u2q4" value="0"> Un casco</label><label><input type="radio" name="u2q4" value="1"> Un arnés individual</label><label><input type="radio" name="u2q4" value="2"> Una barandilla fija</label><p class="feedback" aria-live="polite"></p></fieldset><fieldset data-key="0" data-why="La exposición mantenida y la correspondencia con el cuadro oficial caracterizan el supuesto."><legend>5. ¿Qué ejemplo ilustra mejor una posible enfermedad profesional?</legend><label><input type="radio" name="u2q5" value="0"> Pérdida auditiva progresiva por ruido en una actividad reconocida</label><label><input type="radio" name="u2q5" value="1"> Fractura por caída en una escalera</label><label><input type="radio" name="u2q5" value="2"> Golpe al transportar una caja</label><p class="feedback" aria-live="polite"></p></fieldset><fieldset data-key="2" data-why="In itinere se refiere al desplazamiento de ida o vuelta vinculado al trabajo."><legend>6. ¿Cómo se denomina el accidente vinculado al trayecto habitual de vuelta del trabajo?</legend><label><input type="radio" name="u2q6" value="0"> Burnout</label><label><input type="radio" name="u2q6" value="1"> Accidente blanco</label><label><input type="radio" name="u2q6" value="2"> In itinere</label><p class="feedback" aria-live="polite"></p></fieldset><fieldset data-key="0" data-why="El esfuerzo cognitivo mantenido reduce temporalmente la capacidad de atención."><legend>7. Una persona pierde capacidad de concentración tras horas de atención sostenida. ¿Qué daño encaja mejor?</legend><label><input type="radio" name="u2q7" value="0"> Fatiga mental</label><label><input type="radio" name="u2q7" value="1"> Hipoacusia</label><label><input type="radio" name="u2q7" value="2"> Insatisfacción por expectativas incumplidas</label><p class="feedback" aria-live="polite"></p></fieldset><fieldset data-key="1" data-why="Concurren una deficiencia técnica y una carencia de formación."><legend>8. Una máquina carece de resguardo y el operario nunca recibió instrucciones. ¿Qué debe investigar la empresa?</legend><label><input type="radio" name="u2q8" value="0"> Solo los daños materiales</label><label><input type="radio" name="u2q8" value="1"> El equipo y la formación</label><label><input type="radio" name="u2q8" value="2"> Solo la conducta del operario</label><p class="feedback" aria-live="polite"></p></fieldset><button class="primary" type="submit">Corregir unidad</button> <button type="reset">Volver a intentar</button><output aria-live="polite"></output></form><form id="prueba3"><h3>Prueba de la unidad 3</h3><p class="progress"></p><fieldset data-key="2" data-why="La regla general fija 3 m. Determinados locales, como oficinas, admiten 2,5 m."><legend>1. ¿Cuál es la altura mínima general del local de trabajo, medida del piso al techo?</legend><label><input type="radio" name="med1" value="0"> 2,5 m</label><label><input type="radio" name="med1" value="1"> 2 m</label><label><input type="radio" name="med1" value="2"> 3 m</label><p class="feedback" aria-live="polite"></p></fieldset><fieldset data-key="0" data-why="En oficinas, despachos y locales comerciales o de servicios puede reducirse la altura a 2,5 m."><legend>2. En una oficina, ¿qué altura mínima permite la excepción?</legend><label><input type="radio" name="med2" value="0"> 2,5 m</label><label><input type="radio" name="med2" value="1"> 1,8 m</label><label><input type="radio" name="med2" value="2"> 2,2 m</label><p class="feedback" aria-live="polite"></p></fieldset><fieldset data-key="1" data-why="El mínimo del pasillo es 1 m, es decir, 100 cm. La diferencia es 100 − 85 = 15 cm."><legend>3. Un pasillo mide 85 cm de ancho. ¿Cuánto le falta para alcanzar el mínimo general?</legend><label><input type="radio" name="med3" value="0"> 5 cm</label><label><input type="radio" name="med3" value="1"> 15 cm</label><label><input type="radio" name="med3" value="2"> Nada</label><p class="feedback" aria-live="polite"></p></fieldset><fieldset data-key="1" data-why="La norma diferencia el mínimo de la puerta exterior del mínimo de la vía de circulación."><legend>4. ¿Qué pareja relaciona cada elemento con su anchura mínima?</legend><label><input type="radio" name="med4" value="0"> Puerta exterior: 1 m. Pasillo: 80 cm</label><label><input type="radio" name="med4" value="1"> Puerta exterior: 80 cm. Pasillo: 1 m</label><label><input type="radio" name="med4" value="2"> Puerta exterior: 90 cm. Pasillo: 90 cm</label><p class="feedback" aria-live="polite"></p></fieldset><fieldset data-key="1" data-why="La carcasa normalmente está sin tensión. El fallo la convierte en un peligro."><legend>5. Una avería pone bajo tensión la carcasa de una impresora. Tocarla supone…</legend><label><input type="radio" name="u3q1" value="0"> Una vibración mano-brazo</label><label><input type="radio" name="u3q1" value="1"> Contacto indirecto</label><label><input type="radio" name="u3q1" value="2"> Contacto directo</label><p class="feedback" aria-live="polite"></p></fieldset><fieldset data-key="1" data-why="La energía de activación inicia la combustión. La reacción en cadena la sostiene."><legend>6. ¿Qué elemento del tetraedro explica que la combustión se mantenga tras iniciarse?</legend><label><input type="radio" name="u3q2" value="0"> Clase de combustible</label><label><input type="radio" name="u3q2" value="1"> Reacción en cadena</label><label><input type="radio" name="u3q2" value="2"> Energía de activación</label><p class="feedback" aria-live="polite"></p></fieldset><fieldset data-key="2" data-why="La vibración entra por la empuñadura. La transmisión por el asiento se asocia más a molestias lumbares."><legend>7. Una herramienta vibrátil produce episodios de dedo blanco. ¿Por qué vía se transmite la vibración?</legend><label><input type="radio" name="u3q3" value="0"> Cuerpo entero a través del asiento</label><label><input type="radio" name="u3q3" value="1"> Radiación no ionizante</label><label><input type="radio" name="u3q3" value="2"> Mano-brazo</label><p class="feedback" aria-live="polite"></p></fieldset><fieldset data-key="2" data-why="Los lux miden iluminancia. Los decibelios expresan nivel sonoro y los voltios, tensión eléctrica."><legend>8. ¿Qué magnitud expresa el nivel de iluminación sobre la mesa?</legend><label><input type="radio" name="u3q4" value="0"> Decibelios</label><label><input type="radio" name="u3q4" value="1"> Voltios</label><label><input type="radio" name="u3q4" value="2"> Lux</label><p class="feedback" aria-live="polite"></p></fieldset><fieldset data-key="0" data-why="En la clasificación importan gravedad, propagación y disponibilidad de profilaxis o tratamiento."><legend>9. ¿Qué caracteriza al grupo biológico 4?</legend><label><input type="radio" name="u3q5" value="0"> Puede causar enfermedad grave, propagarse fácilmente y suele carecer de tratamiento eficaz</label><label><input type="radio" name="u3q5" value="1"> Es poco probable que cause enfermedad</label><label><input type="radio" name="u3q5" value="2"> El contagio colectivo es poco probable y suele haber tratamiento</label><p class="feedback" aria-live="polite"></p></fieldset><fieldset data-key="1" data-why="La ayuda mecánica reduce el esfuerzo necesario en cada manipulación."><legend>10. Una persona levanta cajas pesadas durante todo el turno. ¿Qué intervención aborda directamente la carga física?</legend><label><input type="radio" name="u3q6" value="0"> Aumentar la iluminación general</label><label><input type="radio" name="u3q6" value="1"> Introducir una ayuda mecánica</label><label><input type="radio" name="u3q6" value="2"> Entregar protectores auditivos</label><p class="feedback" aria-live="polite"></p></fieldset><fieldset data-key="0" data-why="El aislamiento y las humillaciones reiteradas son conductas características del acoso laboral."><legend>11. Un equipo aísla repetidamente a una compañera y difunde rumores sobre ella. ¿Qué riesgo ilustra?</legend><label><input type="radio" name="u3q7" value="0"> Mobbing</label><label><input type="radio" name="u3q7" value="1"> Burnout</label><label><input type="radio" name="u3q7" value="2"> Fatiga visual</label><p class="feedback" aria-live="polite"></p></fieldset><fieldset data-key="2" data-why="La fila media y la columna extrema se cruzan en importante. Con probabilidad alta sería intolerable."><legend>12. La probabilidad es media y las consecuencias son extremadamente dañinas. ¿Qué decisión corresponde?</legend><label><input type="radio" name="u3q8" value="0"> Riesgo tolerable: mantener los controles</label><label><input type="radio" name="u3q8" value="1"> Riesgo moderado: basta con planificar sin cambiar el inicio</label><label><input type="radio" name="u3q8" value="2"> Riesgo importante: reducirlo antes de iniciar la tarea</label><p class="feedback" aria-live="polite"></p></fieldset><button class="primary" type="submit">Corregir unidad</button> <button type="reset">Volver a intentar</button><output aria-live="polite"></output></form><form id="prueba4"><h3>Prueba de la unidad 4</h3><p class="progress"></p><fieldset data-key="1" data-why="El plan integra la actividad preventiva en la gestión de la empresa."><legend>1. ¿Qué documento distribuye responsabilidades, recursos y plazos preventivos?</legend><label><input type="radio" name="u4q1" value="0"> La declaración de conformidad de un EPI</label><label><input type="radio" name="u4q1" value="1"> El plan de prevención</label><label><input type="radio" name="u4q1" value="2"> El parte de accidente</label><p class="feedback" aria-live="polite"></p></fieldset><fieldset data-key="0" data-why="La plantilla supera el umbral de 500 personas."><legend>2. Una empresa de 600 personas organiza la prevención. ¿Qué modalidad exige el tamaño de la plantilla?</legend><label><input type="radio" name="u4q2" value="0"> Servicio de prevención propio</label><label><input type="radio" name="u4q2" value="1"> Solo trabajadores designados</label><label><input type="radio" name="u4q2" value="2"> Asunción personal por el empresario</label><p class="feedback" aria-live="polite"></p></fieldset><fieldset data-key="2" data-why="Afecta al conjunto y exige una respuesta global con apoyo exterior."><legend>3. Una emergencia supera a los equipos internos y obliga a evacuar todo el edificio. ¿Cómo se clasifica?</legend><label><input type="radio" name="u4q3" value="0"> Conato</label><label><input type="radio" name="u4q3" value="1"> Parcial</label><label><input type="radio" name="u4q3" value="2"> General</label><p class="feedback" aria-live="polite"></p></fieldset><fieldset data-key="0" data-why="El jefe de intervención dirige en el lugar. El jefe de emergencia mantiene la coordinación global."><legend>4. ¿Quién dirige a los equipos sobre el terreno mientras otra persona coordina la ayuda exterior?</legend><label><input type="radio" name="u4q4" value="0"> Jefe de intervención</label><label><input type="radio" name="u4q4" value="1"> Jefe de emergencia</label><label><input type="radio" name="u4q4" value="2"> Delegado de prevención</label><p class="feedback" aria-live="polite"></p></fieldset><fieldset data-key="0" data-why="El coste de los EPI necesarios corresponde a la empresa."><legend>5. La empresa exige que cada empleado pague sus gafas de protección obligatorias. ¿Qué obligación incumple?</legend><label><input type="radio" name="u4q5" value="0"> Proporcionar gratuitamente los EPI adecuados</label><label><input type="radio" name="u4q5" value="1"> Crear un servicio mancomunado</label><label><input type="radio" name="u4q5" value="2"> Elegir un delegado por cada puesto</label><p class="feedback" aria-live="polite"></p></fieldset><fieldset data-key="0" data-why="Ochenta está en el tramo de 50 a 100 personas."><legend>6. Una empresa tiene 80 personas. ¿Cuántos delegados de prevención corresponden en la escala general?</legend><label><input type="radio" name="u4q6" value="0"> Dos</label><label><input type="radio" name="u4q6" value="1"> Tres</label><label><input type="radio" name="u4q6" value="2"> Uno</label><p class="feedback" aria-live="polite"></p></fieldset><fieldset data-key="1" data-why="La prevención exige usar los equipos correctamente, informar del peligro y cooperar."><legend>7. Al detectar un resguardo roto, ¿qué conducta cumple los deberes del trabajador?</legend><label><input type="radio" name="u4q7" value="0"> Anular el resguardo para terminar el turno</label><label><input type="radio" name="u4q7" value="1"> Informar de inmediato y respetar los dispositivos de seguridad</label><label><input type="radio" name="u4q7" value="2"> Esperar a que ocurra un accidente para comunicarlo</label><p class="feedback" aria-live="polite"></p></fieldset><fieldset data-key="0" data-why="La Inspección supervisa el cumplimiento y puede ordenar paralizar trabajos ante riesgo grave e inminente."><legend>8. ¿Qué actuación corresponde a la Inspección de Trabajo?</legend><label><input type="radio" name="u4q8" value="0"> Requerir correcciones y proponer sanciones</label><label><input type="radio" name="u4q8" value="1"> Elegir a los delegados de prevención</label><label><input type="radio" name="u4q8" value="2"> Entregar los EPI en nombre de la empresa</label><p class="feedback" aria-live="polite"></p></fieldset><button class="primary" type="submit">Corregir unidad</button> <button type="reset">Volver a intentar</button><output aria-live="polite"></output></form></section><footer>Fuentes de estudio: PDF de IPE I, UD2 y UD3 completas y UD4 hasta la página 24 del archivo, incluida. Para los umbrales de plantilla, la vigilancia de la salud y los derechos ante riesgo grave se ha seguido la redacción del BOE. <a href="https://www.boe.es/buscar/act.php?id=BOE-A-1995-24292">Ley 31/1995</a> · <a href="https://www.boe.es/buscar/act.php?id=BOE-A-1997-1853">RD 39/1997</a>.</footer></main><script>
+document.querySelectorAll('form').forEach(form=>{
+ const items=[...form.querySelectorAll('fieldset')], score=form.querySelector('output');
+ const clear=()=>{score.textContent='';items.forEach(item=>item.querySelector('.feedback').textContent='')};
+ form.addEventListener('reset',clear);
+ form.addEventListener('change',clear);
+ form.addEventListener('submit',event=>{
+  event.preventDefault();let hits=0,blank=0;
+  items.forEach(item=>{
+   const selected=item.querySelector(':checked'),fb=item.querySelector('.feedback');
+   if(!selected){blank++;fb.textContent='Pendiente de respuesta.';return}
+   const right=selected.value===item.dataset.key;
+   if(right)hits++;
+   const answer=item.querySelectorAll('label')[Number(item.dataset.key)].textContent.trim();
+   fb.textContent=(right?'✓ Correcta. ':'✗ La respuesta correcta es «'+answer+'». ')+item.dataset.why;
+  });
+  score.textContent=hits+' aciertos de '+items.length+' · '+(items.length-hits-blank)+' errores · '+blank+' pendientes.';
+ });
+});
+const navLinks=[...document.querySelectorAll('.dock a')];
+function markSection(){
+ let current=navLinks[0];
+ for(const link of navLinks){if(document.querySelector(link.hash).getBoundingClientRect().top<=112)current=link}
+ navLinks.forEach(link=>{link.classList.toggle('active',link===current);if(link===current)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current')});
+}
+window.addEventListener('scroll',markSection,{passive:true});markSection();
+document.querySelectorAll('form').forEach(form=>{
+ const total=form.querySelectorAll('fieldset').length;
+ function update(){form.querySelector('.progress').textContent=form.querySelectorAll('input:checked').length+' de '+total+' respondidas'}
+ form.addEventListener('change',update);form.addEventListener('reset',()=>setTimeout(update,0));update();
+});
+</script></html>
